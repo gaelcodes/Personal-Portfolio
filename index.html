@@ -40,6 +40,9 @@
   <link href="styles.css" rel="stylesheet"/>
 </head>
 <body>
+  <!-- Global Particles Background -->
+  <div id="particles-js"></div>
+
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
   
@@ -71,7 +74,7 @@
 
   <!-- Hero Section -->
   <section class="hero" id="home">
-    <div class="hero-bg" id="particles-js"></div>
+    <div class="hero-bg"></div>
     <div class="container">
       <div class="hero-content">
         <p class="hero-intro">Hi, my name is</p>
@@ -1266,6 +1269,8 @@ class ScrollAnimations {
                     },
                     color: {
                         value: '#64ffda'
+                        // value: '#ffffff'
+                        // value: '#c8d6e5'
                     },
                     shape: {
                         type: 'circle',
