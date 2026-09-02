@@ -15,10 +15,9 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%230a192f;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23172a45;stop-opacity:1' /%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2364ffda;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%239d4edd;stop-opacity:1' /%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeMorphology operator='dilate' radius='2'/%3E%3CfeGaussianBlur stdDeviation='4' result='coloredBlur'/%3E%3CfeMerge%3E%3CfeMergeNode in='coloredBlur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' ry='40' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='80' fill='none' stroke='url(%23accent)' stroke-width='3'/%3E%3Ctext x='90' y='110' font-family='monospace' font-size='60' font-weight='bold' text-anchor='middle' fill='url(%23accent)' filter='url(%23glow)'%3EG%3C/text%3E%3Ccircle cx='135' cy='45' r='4' fill='%2364ffda' opacity='0.8'/%3E%3Ccircle cx='45' cy='135' r='3' fill='%23ff6b6b' opacity='0.8'/%3E%3Ccircle cx='140' cy='125' r='2' fill='%239d4edd' opacity='0.8'/%3E%3C/svg%3E">
 
 <!-- Manifest for PWA (optional) -->
-<link rel="manifest" href="data:application/json,%7B%22name%22:%22Gael%20Ishimwe%20Rwigema%20Portfolio%22,%22short_name%22:%22Portfolio%22,%22icons%22:%5B%7B%22src%22:%22data:image/svg+xml,%253Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%253E%253Cdefs%253E%253ClinearGradient id='bg' x1='0%2525' y1='0%2525' x2='100%2525' y2='100%2525'%253E%253Cstop offset='0%2525' style='stop-color:%25230a192f;stop-opacity:1' /%253E%253Cstop offset='100%2525' style='stop-color:%2523172a45;stop-opacity:1' /%253E%253C/linearGradient%253E%253ClinearGradient id='accent' x1='0%2525' y1='0%2525' x2='100%2525' y2='100%2525'%253E%253Cstop offset='0%2525' style='stop-color:%252364ffda;stop-opacity:1' /%253E%253Cstop offset='100%2525' style='stop-color:%25239d4edd;stop-opacity:1' /%253E%253C/linearGradient%253E%253C/defs%253E%253Crect width='192' height='192' rx='45' ry='45' fill='url(%2523bg)'/%253E%253Ccircle cx='96' cy='96' r='85' fill='none' stroke='url(%2523accent)' stroke-width='4'/%253E%253Ctext x='96' y='120' font-family='monospace' font-size='70' font-weight='bold' text-anchor='middle' fill='url(%2523accent)'%253EG%253C/text%253E%253C/svg%253E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22%7D%5D,%22start_url%22:%22./%22,%22display%22:%22standalone%22,%22theme_color%22:%22%230a192f%22,%22background_color%22:%22%230a192f%22%7D">
+<link rel="manifest" href="manifest.webmanifest">
 
 <!-- Theme color for mobile browsers -->
-<meta name="theme-color" content="#0a192f">
 <meta name="msapplication-TileColor" content="#0a192f">
 
   
@@ -31,8 +30,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   
-  <!-- Particles.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   
   <!-- EmailJS -->
   <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
@@ -40,8 +39,8 @@
   <link href="styles.css" rel="stylesheet"/>
 </head>
 <body>
-  <!-- Global Particles Background -->
-  <div id="particles-js"></div>
+  <!-- 3D Background Canvas -->
+  <canvas id="three-canvas"></canvas>
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -55,7 +54,7 @@
   <!-- Navigation -->
   <nav class="nav" id="nav">
     <div class="nav-container">
-      <a class="nav-logo" href="#home">Gael Ishimwe Rwigema</a>
+      <a class="nav-logo" href="#home"><img src="assets/images/bmw11.jpg" alt="Gael" class="nav-logo-img"/>Gael Ishimwe Rwigema</a>
       <ul class="nav-links" id="navLinks">
         <li><a class="nav-link active" href="#home">Home</a></li>
         <li><a class="nav-link" href="#about">About</a></li>
@@ -64,7 +63,7 @@
         <li><a class="nav-link" href="#certifications">Certifications</a></li>
         <li><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
-      <button class="nav-toggle" id="navToggle">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" title="Toggle navigation">
         <span></span>
         <span></span>
         <span></span>
@@ -84,8 +83,7 @@
           <span class="typewriter" id="typewriter">amazing SOFTWARES experiences</span>
         </h2>
         <p class="hero-description">
-          I'm a passionate software engineer focused on software development and a full-stack developer specializing in building exceptional digital experiences. 
-          Currently focused on creating scalable applications with modern technologies.
+          Analytical and detail-oriented Software Engineer with expertise spanning full-stack development, FinTech automation, systems security, and infrastructure monitoring. I build reliable, scalable software — from trading bots and REST APIs to hardened servers and Android apps.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#projects">View My Work</a>
@@ -106,16 +104,16 @@
       <div class="about-content fade-in">
         <div class="about-text slide-in-left">
           <p>
-            I'm a passionate software developer who enjoys creating softwares, management systems and building digital solutions that make a difference. My journey in software engineering started in 2023 when I started my Bachelor' s degree as a Software Engineer and as time goes by i learn more about building different software applications using multiple languages, tools and frameworks.
+            I'm an analytical and detail-oriented Software Engineer with a strong passion for building software that solves real problems. My journey started in 2023 and has taken me across full-stack development, FinTech and algorithmic trading infrastructure, systems security, network administration, and mobile development.
           </p>
           <p>
-            Fast-forward to today, and I've had the privilege of working at various project so far, where I've honed my skills in Java, JavaScript, HTML, CSS, PL/SQL and various other frameworks and tools..
+            I have hands-on experience diagnosing complex technical issues, analyzing system logs, configuring infrastructure monitoring, and administering multi-OS environments. I've built everything from Java desktop management systems and Spring Boot REST APIs to Python trading bots, hardened Ubuntu servers, and Android applications — always with a focus on reliability and clean architecture.
           </p>
           <p>
-            For more information about me and my experience, please feel free to check out my resume.
+            For more information about my experience and background, feel free to check out my resume.
           </p>
-          <div class="hero-cta" style="margin-top: 2rem;">
-            <a class="btn btn-outline" href="assets/resume/Gael-Ishimwe-Rwigema-Curriculum-Vitae-2025.pdf" target="_blank">Download Resume</a>
+          <div class="hero-cta resume-cta">
+            <a class="btn btn-outline" href="assets/resume/Gael-Ishimwe-Rwigema-Curriculum-Vitae-2026.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
           </div>
         </div>
         <div class="about-image slide-in-right">
@@ -126,7 +124,7 @@
   </section>
 
   <!-- Projects Section -->
-  <section class="section fade-in" id="projects">
+  <section class="section" id="projects">
     <div class="container">
       <div class="section-header stagger-children">
         <p class="section-number">02.</p>
@@ -210,23 +208,23 @@
         <button class="btn btn-primary" id="submitBtn" type="submit">
           Send Message
         </button>
-        <p id="form-status" style="margin-top: 10px; font-weight: 600; display: none;"></p>
+        <p id="form-status" class="form-status"></p>
       </form>
 
       <!-- ✅ Social Links -->
         <div class="social-links stagger-children">
-          <a class="social-link" href="https://github.com/gaelcodes" target="_blank">
-            <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24">
+          <a class="social-link" href="https://github.com/gaelcodes" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+            <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" aria-hidden="true">
               <path d="M12 0C5.374 0 0 5.373 0 12 0 17.302 3.438 21.8 8.207 23.387c.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.300 24 12c0-6.627-5.373-12-12-12z"></path>
             </svg>
           </a>
-          <a class="social-link" href="https://www.linkedin.com/in/ishimwe-rwigema-gael/" target="_blank">
-            <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24">
+          <a class="social-link" href="https://www.linkedin.com/in/ishimwe-rwigema-gael/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+            <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
             </svg>
           </a>
-          <a class="social-link" href="https://twitter.com" target="_blank">
-            <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24">
+          <a class="social-link" href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter profile" title="Twitter">
+            <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" aria-hidden="true">
               <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path>
             </svg>
           </a>
@@ -318,8 +316,8 @@ document.getElementById("contactForm").addEventListener("submit", async function
   </footer>
 
   <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" id="scrollToTop">
-    <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24">
+  <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top" title="Scroll to top">
+    <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" aria-hidden="true">
       <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"></path>
     </svg>
   </button>
@@ -330,16 +328,136 @@ document.getElementById("contactForm").addEventListener("submit", async function
     const projectsData = [
         {
             id: 1,
-            title: "BMW CAR RENTAL MANAGEMENT SYSTEM",
+            title: "FXBot",
+            description: "FXBot is an automated trading bot designed for foreign exchange (FX) markets. It analyzes market trends and executes trades based on predefined strategies, providing efficient and timely trading decisions.",
+            technologies: ["Python", "MetaTrader5 API", "pandas", "Zabbix", "Grafana", "Automation"],
+            image: "assets/images/fxbot.png",
+            github: "https://github.com/gaelcodes/FXBot",
+            demo: "https://demo.com",
+            category: "full-stack"
+        },
+        {
+            id: 2,
+            title: "DriveMe — On-Demand & Full-Time Driver Platform",
+            description: "DriveMe is a comprehensive platform connecting users with professional drivers for on-demand and full-time driving services. It features booking management, driver verification, and seamless scheduling.",
+            technologies: ["C#", "ASP.NET Core Web API", "Entity Framework Core", "SQL Server", "React", "TypeScript", "Google Maps API", "JWT"],
+            image: "assets/images/driveme.png",
+            github: "https://github.com/gaelcodes/DriveMe",
+            demo: "https://demo.com",
+            category: "full-stack"
+        },
+        {
+            id: 3,
+            title: "Secure Server Setup, Hardening & Penetration Testing with Security Auditing",
+            description: "This project involves setting up and hardening a secure server environment, conducting penetration testing, and performing comprehensive security audits to identify and mitigate vulnerabilities.",
+            technologies: ["Apache", "Ubuntu", "UFW", "Fail2Ban", "2FA/TOTP", "Lynis", "Nmap", "Hydra", "Kali Linux"],
+            image: "assets/images/secure-server.png",
+            github: "https://github.com/gaelcodes/Secure-Server-Setup",
+            demo: "https://demo.com",
+            category: "backend"
+        },
+        {
+            id: 4,
+            title: "Network-Attached Storage (NAS) & Suricata Intrusion Detection System",
+            description: "Implementation of a Network-Attached Storage solution integrated with Suricata IDS for real-time threat detection, network monitoring, and secure data storage management.",
+            technologies: ["TrueNAS Core", "ZFS", "SMB", "NFS", "Suricata IDS", "Ubuntu", "Kali Linux"],
+            image: "assets/images/nas-suricata.png",
+            github: "https://github.com/gaelcodes/NAS-Suricata-IDS",
+            demo: "https://demo.com",
+            category: "backend"
+        },
+        {
+            id: 5,
+            title: "Advanced Web Services Deployment with Multi-OS Load Balancing",
+            description: "Deployment of advanced web services across multiple operating systems with load balancing configurations to ensure high availability, scalability, and optimal performance.",
+            technologies: ["Apache", "Nginx", "PHP-FPM", "MySQL", "Docker", "Traefik", "ModSecurity", "OpenSSL", "Ubuntu/CentOS/Alpine"],
+            image: "assets/images/web-services-deployment.png",
+            github: "https://github.com/gaelcodes/Advanced-Web-Services-Deployment",
+            demo: "https://demo.com",
+            category: "devops"
+        },
+        {
+            id: 6,
+            title: "Inkoranya",
+            description: "Inkoranya is an AI-powered business plan generator for Rwandan entrepreneurs, producing structured loan-ready business plans in English or Kinyarwanda. Won 1st place at Gemini Hack Kigali 2026.",
+            technologies: ["HTML5", "CSS3", "Vanilla JavaScript", "Google Gemini API"],
+            image: "assets/images/inkoranya.png",
+            github: "https://github.com/gaelcodes/Inkoranya",
+            demo: "https://demo.com",
+            category: "full-stack"
+        },
+        {
+            id: 7,
+            title: "BMW Car Rental Management System",
             description: "BMW Car Rental Management System is a comprehensive software solution designed to streamline and automate the operations of a BMW-exclusive car rental business. The system provides an intuitive interface for managing the entire rental process – from customer registration, car reservations, and rental tracking to payment processing and returns management.",
-            technologies: ["Java", "Swing GUI", "Hibernate Framework", "MVC Design Pattern", "DAO Design Pattern", "OTP Verification", "MySQL"],
+            technologies: ["Java", "Swing GUI", "Hibernate ORM", "MySQL", "MVC", "DAO", "OTP Verification"],
             image: "assets/images/bm3.png",
             github: "https://github.com/gaelcodes/BMW-----Car-Rental-Management-System",
             demo: "https://demo.com",
             category: "full-stack"
         },
         {
-            id: 2,
+            id: 8,
+            title: "Car Rental Management System — Web Backend",
+            description: "A robust web backend for a car rental management system, handling reservations, customer data, vehicle inventory, and billing through RESTful APIs and secure database operations.",
+            technologies: ["Java", "Spring Boot", "Spring Data JPA", "REST API", "MySQL"],
+            image: "assets/images/car-rental-web.png",
+            github: "https://github.com/gaelcodes/Car-Rental-Management-System-Web-Backend",
+            demo: "https://demo.com",
+            category: "backend"
+        },
+        {
+            id: 9,
+            title: "Daycare Management System",
+            description: "A management system for daycare centers to handle child registrations, attendance tracking, staff management, parent communication, and daily activity scheduling.",
+            technologies: ["Java", "Swing GUI", "MVC", "DAO", "JDBC", "MySQL", "NetBeans"],
+            image: "assets/images/daycare-management.png",
+            github: "https://github.com/gaelcodes/Daycare-Management-System",
+            demo: "https://demo.com",
+            category: "full-stack"
+        },
+        {
+            id: 10,
+            title: "Employee Management System — Android App",
+            description: "An Android application for managing employee records, attendance, payroll, and department operations with a user-friendly mobile interface.",
+            technologies: ["Java", "Android Studio", "ListView", "Explicit & Implicit Intents", "Background Service"],
+            image: "assets/images/employee-management-android.png",
+            github: "https://github.com/gaelcodes/Employee-Management-System-Android",
+            demo: "https://demo.com",
+            category: "mobile"
+        },
+        {
+            id: 11,
+            title: "Bank Management System — Android App",
+            description: "A secure Android banking application enabling account management, transaction processing, balance inquiries, and fund transfers with authentication and encryption.",
+            technologies: ["Java", "Android Studio", "SQLite", "SharedPreferences", "BroadcastReceiver", "CSV Export"],
+            image: "assets/images/bank-management-android.png",
+            github: "https://github.com/gaelcodes/Bank-Management-System-Android",
+            demo: "https://demo.com",
+            category: "mobile"
+        },
+        {
+            id: 12,
+            title: "Blog Publishing Platform",
+            description: "A full-featured blog publishing platform allowing users to create, edit, and publish articles with rich text editing, categorization, commenting, and user authentication.",
+            technologies: ["C#", "ASP.NET Core", "Razor Pages", "SQL Server", "SSMS", "Role-Based Auth"],
+            image: "assets/images/blog-platform.png",
+            github: "https://github.com/gaelcodes/Blog-Publishing-Platform",
+            demo: "https://demo.com",
+            category: "full-stack"
+        },
+        {
+            id: 13,
+            title: "AUCASAPRO — AUCA Student Application System",
+            description: "AUCASAPRO is a student application and management system designed for the Adventist University of Central Africa (AUCA), handling admissions, registrations, and academic record management.",
+            technologies: ["C#", ".NET Framework", "Windows Forms", "ADO.NET", "SQL Server", "Visual Studio 2022"],
+            image: "assets/images/aucasapro.png",
+            github: "https://github.com/gaelcodes/AUCASAPRO",
+            demo: "https://demo.com",
+            category: "full-stack"
+        },
+        {
+            id: 14,
             title: "IT-Vendor Services Website",
             description: "NETS, we are an IT vendor management company that provides and supplies products and services related to information technology (IT). NETS offers a wide range of solutions, including hardware, software, networking equipment, cloud services, and IT consulting. We definitely play a crucial role in helping organizations build, maintain, and enhance their IT infrastructure.",
             technologies: ["JavaScript", "HTML", "CSS", "PHP", "PostgreSQL"],
@@ -349,19 +467,19 @@ document.getElementById("contactForm").addEventListener("submit", async function
             category: "frontend"
         },
         {
-            id: 3,
+            id: 15,
             title: "Personal Portfolio Website",
             description: "Modern, responsive portfolio website built with vanilla JavaScript and advanced CSS animations. Features dark theme and smooth interactions.",
             technologies: ["JavaScript", "HTML", "CSS", "Particles.js"],
             image: "assets/images/port1.png",
-            github: "https://github.com/gaelcodes/Personal-Portfolio/blob/main/README.md",
+            github: "https://github.com/gaelcodes/Personal-Portfolio",
             demo: "https://demo.com",
-            category: "full stack"
+            category: "full-stack"
         },
         {
-            id: 4,
+            id: 16,
             title: "Management Systems",
-            description: "RESTful API for weather data analytics with Python FastAPI. Includes data visualization and machine learning predictions.",
+            description: "Comprehensive management systems built with Java and Docker, demonstrating object-oriented programming principles and scalable architecture.",
             technologies: ["Java", "Docker", "PostgreSQL"],
             image: "assets/images/systems-management-guide.jpg",
             github: "https://github.com/gaelcodes/OOP-Management-Systems",
@@ -372,24 +490,42 @@ document.getElementById("contactForm").addEventListener("submit", async function
 
     // Skills Data
     const skillsData = [
-        { name: "JavaScript", level: 75, category: "languages" },
-        { name: "Python", level: 40, category: "languages" },
-        { name: "C Programming", level: 80, category: "languages" },
+        // Languages
         { name: "Java", level: 90, category: "languages" },
+        { name: "Python", level: 85, category: "languages" },
+        { name: "C#", level: 75, category: "languages" },
+        { name: "JavaScript", level: 75, category: "languages" },
+        { name: "TypeScript", level: 65, category: "languages" },
         { name: "HTML & CSS", level: 90, category: "languages" },
+        { name: "C Programming", level: 80, category: "languages" },
+        { name: "C++", level: 65, category: "languages" },
         { name: "PL/SQL", level: 90, category: "languages" },
+        // Frameworks
+        { name: "Spring Boot", level: 75, category: "frameworks" },
+        { name: "ASP.NET Core", level: 70, category: "frameworks" },
         { name: "Hibernate", level: 90, category: "frameworks" },
-        { name: "RMI (Java Remote Method Invocation)", level: 90, category: "frameworks" },
-        { name: "Swing", level: 85, category: "frameworks" },
-        { name: "JavaFx", level: 80, category: "frameworks" },
-        { name: "MVC (Model-View-Controller)", level: 80, category: "frameworks" },
-        { name: "DAO (Data Access Object)", level: 75, category: "frameworks" },
+        { name: "FastAPI", level: 70, category: "frameworks" },
+        { name: "Flask", level: 65, category: "frameworks" },
+        { name: "Django", level: 60, category: "frameworks" },
+        { name: "React", level: 65, category: "frameworks" },
+        { name: "Node.js", level: 60, category: "frameworks" },
+        { name: "Swing / JavaFX", level: 85, category: "frameworks" },
+        { name: "MVC / DAO", level: 85, category: "frameworks" },
+        // Tools
         { name: "Git", level: 75, category: "tools" },
-        { name: "Docker", level: 70, category: "tools" },
+        { name: "Docker", level: 75, category: "tools" },
+        { name: "Zabbix", level: 65, category: "tools" },
+        { name: "Grafana & Prometheus", level: 65, category: "tools" },
+        { name: "Jira / Trello", level: 70, category: "tools" },
         { name: "Draw.io / Lucidchart", level: 75, category: "tools" },
+        { name: "Android Studio", level: 70, category: "tools" },
+        { name: "Visual Studio / NetBeans", level: 75, category: "tools" },
+        // Databases
+        { name: "MySQL", level: 90, category: "databases" },
         { name: "PostgreSQL", level: 85, category: "databases" },
-        { name: "MongoDB", level: 80, category: "databases" },
-        { name: "MySQL", level: 90, category: "databases" }
+        { name: "SQL Server", level: 75, category: "databases" },
+        { name: "SQLite", level: 75, category: "databases" },
+        { name: "MongoDB", level: 70, category: "databases" },
     ];
     // Certifications Data
     const certificationsData = [
@@ -414,7 +550,7 @@ document.getElementById("contactForm").addEventListener("submit", async function
             image: "assets/images/Operating Systems-cert.png",
             credentialId: "MDB-2024-002",
             verifyUrl: "https://www.credly.com/badges/81b1ddf4-893a-4c84-a7f9-7e4083784adf/linked_in_profile",
-            category: "Software",
+            category: "software",
             skills: ["Operating Systems Security", "Mobile Network Connectivity", "Android", "iOS", "Linux", "Windows"]
         },
         {
@@ -438,8 +574,20 @@ document.getElementById("contactForm").addEventListener("submit", async function
             image: "assets/images/german-cert.png",
             credentialId: "GD-2023-004",
             verifyUrl: "https://www.linkedin.com/in/ishimwe-rwigema-gael/details/certifications/1751365512970/single-media-viewer?type=DOCUMENT&profileId=ACoAAFKf_K4BjdOPvWB0WNzeqc2KBETkShuIudM&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3B0byX1EKnQzug41CW3OjdkQ%3D%3D",
-            category: "Academic",
+            category: "academic",
             skills: ["Lesen/Reading", "Hörverstehen/Listening", "Sprechen/Speaking", "Schreiben/Writing"]
+        },
+        {
+            id: 5,
+            title: "English Proficiency Certificate",
+            issuer: "AUCA Language Centre",
+            date: "2024",
+            description: "Certificate of English language proficiency (Levels I & II) awarded by the AUCA Language Centre, demonstrating academic and professional communication skills in English.",
+            image: "assets/images/english-cert.png",
+            credentialId: "AUCA-ENG-2024",
+            verifyUrl: "#",
+            category: "academic",
+            skills: ["Academic Writing", "Reading Comprehension", "Oral Communication", "Professional English", "Critical Thinking"]
         },
     ];
 
@@ -895,11 +1043,12 @@ class ScrollAnimations {
         init() {
             this.renderProjects();
             this.setupProjectAnimations();
+            this.setupScrollAnimation();
         }
 
         renderProjects() {
             this.container.innerHTML = projectsData.map((project, index) => `
-                <div class="project-card glass-card fade-in" data-project-id="${project.id}" style="animation-delay: ${index * 0.2}s">
+                <div class="project-card glass-card tilt-3d" data-project-id="${project.id}" style="opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; animation-delay: ${index * 0.2}s">
                     <div class="project-image">
                         <img src="${project.image}" alt="${project.title}" style="width: 100%; height: 100%; object-fit: cover;">
                         <div class="project-overlay">
@@ -940,6 +1089,25 @@ class ScrollAnimations {
                 });
             });
         }
+
+        setupScrollAnimation() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const cards = this.container.querySelectorAll('.project-card');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, index * 100);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+            observer.observe(this.container);
+        }
     }
 
     // Skills functionality with enhanced animations
@@ -964,7 +1132,7 @@ class ScrollAnimations {
                 : skillsData.filter(skill => skill.category === this.currentFilter);
 
             this.container.innerHTML = filteredSkills.map((skill, index) => `
-                <div class="skill-item fade-in" data-category="${skill.category}" style="animation-delay: ${index * 0.1}s">
+                <div class="skill-item fade-in tilt-3d" data-category="${skill.category}" style="animation-delay: ${index * 0.1}s">
                     <div class="skill-name">${skill.name}</div>
                     <div class="skill-level">
                         <div class="skill-progress" data-level="${skill.level}"></div>
@@ -1053,7 +1221,7 @@ class ScrollAnimations {
                 : certificationsData.filter(cert => cert.category === this.currentFilter);
 
             this.container.innerHTML = filteredCertifications.map((cert, index) => `
-                <div class="certification-card glass-card fade-in" data-certification-id="${cert.id}" style="animation-delay: ${index * 0.1}s">
+                <div class="certification-card glass-card fade-in tilt-3d" data-certification-id="${cert.id}" style="animation-delay: ${index * 0.1}s">
                     <div class="certification-image">
                         <div class="cert-placeholder">
                             <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor">
@@ -1135,258 +1303,32 @@ class ScrollAnimations {
         }
     }
 
-    // Contact Form functionality
-    class ContactForm {
-        constructor() {
-            this.form = document.getElementById('contactForm');
-            this.submitBtn = document.getElementById('submitBtn');
-            this.init();
-        }
+    // Certifications functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize typewriter effect
+            new TypeWriter(document.getElementById('typewriter'), [
+                'scalable software',
+                'trading bots',
+                'secure systems',
+                'REST APIs',
+                'Android apps',
+                'beautiful interfaces'
+            ], 2000);
 
-        init() {
-            // Initialize EmailJS (replace with your credentials)
-            // emailjs.init("YOUR_EMAILJS_USER_ID");
-            
-            this.form.addEventListener('submit', this.handleSubmit.bind(this));
-            this.addInputAnimations();
-        }
+            // Initialize enhanced components
+            new ScrollAnimations();
+            new ThemeManager();
+            new Navigation();
+            new Projects();
+            new Skills();
+            new Certifications();
 
-        addInputAnimations() {
-            const inputs = this.form.querySelectorAll('.form-input, .form-textarea');
-            inputs.forEach(input => {
-                input.addEventListener('focus', () => {
-                    input.style.transform = 'translateY(-2px)';
-                    input.style.boxShadow = '0 10px 20px rgba(100, 255, 218, 0.1)';
-                });
-
-                input.addEventListener('blur', () => {
-                    input.style.transform = 'translateY(0)';
-                    input.style.boxShadow = '';
-                });
-            });
-        }
-
-        async handleSubmit(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this.form);
-            const data = {
-                name: formData.get('name'),
-                email: formData.get('email'),
-                subject: formData.get('subject'),
-                message: formData.get('message')
-            };
-
-            this.setLoading(true);
-
-            try {
-                // Simulate form submission (replace with actual EmailJS implementation)
-                await this.simulateSubmission();
-                this.showSuccess();
-                this.form.reset();
-            } catch (error) {
-                this.showError();
-                console.error('Error sending email:', error);
-            } finally {
-                this.setLoading(false);
+            // Initialize 3D effects
+            if (typeof init3DPortfolio !== 'undefined') {
+                init3DPortfolio();
             }
-        }
 
-        async simulateSubmission() {
-            return new Promise((resolve) => {
-                setTimeout(resolve, 2000);
-            });
-        }
-
-        setLoading(loading) {
-            if (loading) {
-                this.submitBtn.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <div style="width: 16px; height: 16px; border: 2px solid transparent; border-top-color: currentColor; border-radius: 50%; animation: spin 1s linear infinite;"></div>
-                        Sending...
-                    </div>
-                `;
-                this.submitBtn.disabled = true;
-            } else {
-                this.submitBtn.innerHTML = 'Send Message';
-                this.submitBtn.disabled = false;
-            }
-        }
-
-        showSuccess() {
-            this.showMessage('Message sent successfully! I\'ll get back to you soon.', 'success');
-        }
-
-        showError() {
-            this.showMessage('Failed to send message. Please try again or contact me directly.', 'error');
-        }
-
-        showMessage(text, type) {
-            const message = document.createElement('div');
-            message.className = `${type}-message`;
-            message.style.cssText = `
-                background: ${type === 'success' ? 'rgba(100, 255, 218, 0.1)' : 'rgba(255, 107, 107, 0.1)'};
-                border: 1px solid ${type === 'success' ? 'var(--color-accent-primary)' : 'var(--color-accent-secondary)'};
-                color: ${type === 'success' ? 'var(--color-accent-primary)' : 'var(--color-accent-secondary)'};
-                padding: 1rem;
-                border-radius: 8px;
-                margin-top: 1rem;
-                text-align: center;
-                transform: translateY(20px);
-                opacity: 0;
-                transition: all 0.3s ease;
-            `;
-            message.textContent = text;
-            
-            this.form.appendChild(message);
-            
-            // Animate in
-            setTimeout(() => {
-                message.style.transform = 'translateY(0)';
-                message.style.opacity = '1';
-            }, 100);
-            
-            // Remove after delay
-            setTimeout(() => {
-                message.style.opacity = '0';
-                message.style.transform = 'translateY(-20px)';
-                setTimeout(() => message.remove(), 300);
-            }, 4000);
-        }
-    }
-
-    // Particles.js configuration
-    function initParticles() {
-        if (typeof particlesJS !== 'undefined') {
-            particlesJS('particles-js', {
-                particles: {
-                    number: {
-                        value: 80,
-                        density: {
-                            enable: true,
-                            value_area: 800
-                        }
-                    },
-                    color: {
-                        value: '#64ffda'
-                        // value: '#ffffff'
-                        // value: '#c8d6e5'
-                    },
-                    shape: {
-                        type: 'circle',
-                        stroke: {
-                            width: 0,
-                            color: '#000000'
-                        }
-                    },
-                    opacity: {
-                        value: 0.5,
-                        random: false,
-                        anim: {
-                            enable: false,
-                            speed: 1,
-                            opacity_min: 0.1,
-                            sync: false
-                        }
-                    },
-                    size: {
-                        value: 3,
-                        random: true,
-                        anim: {
-                            enable: false,
-                            speed: 40,
-                            size_min: 0.1,
-                            sync: false
-                        }
-                    },
-                    line_linked: {
-                        enable: true,
-                        distance: 150,
-                        color: '#64ffda',
-                        opacity: 0.4,
-                        width: 1
-                    },
-                    move: {
-                        enable: true,
-                        speed: 6,
-                        direction: 'none',
-                        random: false,
-                        straight: false,
-                        out_mode: 'out',
-                        bounce: false,
-                        attract: {
-                            enable: false,
-                            rotateX: 600,
-                            rotateY: 1200
-                        }
-                    }
-                },
-                interactivity: {
-                    detect_on: 'canvas',
-                    events: {
-                        onhover: {
-                            enable: true,
-                            mode: 'repulse'
-                        },
-                        onclick: {
-                            enable: true,
-                            mode: 'push'
-                        },
-                        resize: true
-                    },
-                    modes: {
-                        grab: {
-                            distance: 400,
-                            line_linked: {
-                                opacity: 1
-                            }
-                        },
-                        bubble: {
-                            distance: 400,
-                            size: 40,
-                            duration: 2,
-                            opacity: 8,
-                            speed: 3
-                        },
-                        repulse: {
-                            distance: 200,
-                            duration: 0.4
-                        },
-                        push: {
-                            particles_nb: 4
-                        },
-                        remove: {
-                            particles_nb: 2
-                        }
-                    }
-                },
-                retina_detect: true
-            });
-        }
-    }
-
-    // Initialize everything when DOM is loaded
-    document.addEventListener('DOMContentLoaded', () => {
-        // Initialize typewriter effect
-        new TypeWriter(document.getElementById('typewriter'), [
-            'amazing Softwares',
-            'Applications',
-            'beautiful interfaces',
-            'Advanced systems',
-            'efficient solutions'
-        ], 2000);
-
-        // Initialize enhanced components
-        new ScrollAnimations();
-        new ThemeManager();
-        new Navigation();
-        new Projects();
-        new Skills();
-        new Certifications();
-        new ContactForm();
-
-        // Initialize particles
-        initParticles();
+            // Note: Particles.js replaced with Three.js 3D background
 
         // Magnetic effect for social links
         const socialLinks = document.querySelectorAll('.social-link');
